@@ -40,6 +40,13 @@ public final class MergeConfig {
 		return BLACKLIST.contains(first + "=" + second) || BLACKLIST.contains(second + "=" + first);
 	}
 
+	/** Used by the automated game tests to try config values without touching the file. */
+	public static void setForTesting(boolean combine, Set<String> blackList) {
+		combineEnchantments = combine;
+		BLACKLIST.clear();
+		BLACKLIST.addAll(blackList);
+	}
+
 	public static void load() {
 		Path path = FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
 		combineEnchantments = false;

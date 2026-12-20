@@ -15,3 +15,6 @@ net/minecraft/util/ARGB.java
 com/mojang/blaze3d/platform/NativeImage.java
 net/minecraft/client/resources/palette
 net/minecraft/client/renderer/texture/atlas/sources/LazyLoadedImage.java
+net/minecraft/gametest/framework/GameTestHelper.java
+net/minecraft/world/inventory/SmithingMenu.java
+net/minecraft/world/inventory/ItemCombinerMenu.java

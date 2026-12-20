@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "merge-enchantments-test",
+  "version": "1.0.0",
+  "name": "Merge Enchantments tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["net.dplayend.mergeenchantments.test.MergeEnchantmentsGameTest"]
+  }
+}

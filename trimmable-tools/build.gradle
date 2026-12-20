@@ -17,3 +17,18 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 }
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "trimmable-tools-test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// GitHub's machines can trip Fabric's client test network synchronizer; the docs recommend disabling it there.
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+	jvmArgs '-Dfabric.client.gametest.disableNetworkSynchronizer=true'
+}

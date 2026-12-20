@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "trimmable-tools-test",
+  "version": "1.0.0",
+  "name": "Trimmable Tools tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["dev.worldgen.trimmable.tools.test.TrimmableToolsGameTest"],
+    "fabric-client-gametest": ["dev.worldgen.trimmable.tools.test.TrimmableToolsClientGameTest"]
+  }
+}
