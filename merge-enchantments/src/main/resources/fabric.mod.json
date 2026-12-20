@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "merge_enchantments",
+  "version": "${version}",
+  "name": "Merge Enchantments",
+  "description": "Merge the enchants that could not be combined like Silk Touch with Fortune, Infinity with Mending, Frost Walker with Depth Strider. Unofficial personal port of Dplayend's mod to Minecraft 26.4.1.",
+  "authors": ["Dplayend"],
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": { "main": ["net.dplayend.mergeenchantments.MergeEnchantments"] },
+  "mixins": ["merge_enchantments.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
