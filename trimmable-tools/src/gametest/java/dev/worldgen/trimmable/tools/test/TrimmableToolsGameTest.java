@@ -14,6 +14,16 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.level.GameType;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+
 import java.util.List;
 
 public class TrimmableToolsGameTest {
@@ -48,8 +58,36 @@ public class TrimmableToolsGameTest {
 		check(helper, result.is(Items.DIAMOND_SWORD), "smithing table should output a diamond sword, got " + result);
 		ArmorTrim trim = result.get(DataComponents.TRIM);
 		check(helper, trim != null, "sword should carry a trim");
-		check(helper, trim.pattern().is(net.minecraft.resources.Identifier.withDefaultNamespace("coast")), "pattern should be coast");
-		check(helper, trim.material().is(net.minecraft.resources.Identifier.withDefaultNamespace("gold")), "material should be gold");
+		check(helper, trim.pattern().is(Identifier.withDefaultNamespace("coast")), "pattern should be coast");
+		check(helper, trim.material().is(Identifier.withDefaultNamespace("gold")), "material should be gold");
+		helper.succeed();
+	}
+
+	/** Trial chamber mobs: the melee equipment table still loads and hands out copper-trimmed swords. */
+	@GameTest
+	public void trialChamberSwordsGetCopperTrims(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("equipment/trial_chamber_melee"));
+		LootTable table = level.getServer().reloadableRegistries().getLootTable(key);
+		check(helper, table != LootTable.EMPTY, "equipment/trial_chamber_melee failed to load");
+		var zombie = helper.spawn(EntityType.ZOMBIE, 1, 2, 1);
+		int swords = 0;
+		int trimmed = 0;
+		for (int i = 0; i < 40; i++) {
+			LootParams params = new LootParams.Builder(level)
+				.withParameter(LootContextParams.ORIGIN, zombie.position())
+				.withParameter(LootContextParams.THIS_ENTITY, zombie)
+				.create(LootContextParamSets.EQUIPMENT);
+			for (ItemStack stack : table.getRandomItems(params)) {
+				if (!stack.is(ItemTags.SWORDS)) continue;
+				swords++;
+				ArmorTrim trim = stack.get(DataComponents.TRIM);
+				if (trim != null && trim.material().is(Identifier.withDefaultNamespace("copper"))) trimmed++;
+			}
+		}
+		zombie.discard();
+		check(helper, swords > 0, "the table rolled no swords");
+		check(helper, trimmed == swords, trimmed + " of " + swords + " swords were copper-trimmed, expected all");
 		helper.succeed();
 	}
 }

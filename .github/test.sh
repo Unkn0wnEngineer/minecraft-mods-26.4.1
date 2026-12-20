@@ -10,7 +10,7 @@ rc=$?
 mkdir -p $OUT/screenshots
 find . -path '*screenshots*' -name '*.png' -exec cp {} $OUT/screenshots/ \;
 for f in $OUT/screenshots/*.png; do [ -f "$f" ] && base64 -w0 "$f" > "$f.b64"; done
-grep -n -i -E "trimmable|mixin.*(error|fail)|Unable to find texture|Failed to load palette|Couldn't|Exception|ERROR" $OUT/logs/client-gametest.log | head -200 > $OUT/logs/client-gametest.highlights.txt
+grep -n -i -E "trimmable|mixin.*(error|fail)|Unable to find texture|Failed to load palette|Couldn't|Exception|ERROR" $OUT/logs/client-gametest.log | grep -v -i -E "flite|narrator|ALSA|OpenAL|Realms|SignedJWT|resource path|Suppressed|Anisotropic|swapchain" | cut -c1-400 | head -200 > $OUT/logs/client-gametest.highlights.txt
 find . -name 'latest.log' -path '*run*' -exec cp {} $OUT/logs/client-latest.log \;
 echo "client gametest exit=$rc"
 exit $rc
