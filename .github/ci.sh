@@ -6,7 +6,15 @@ OUT=$ROOT/out
 mkdir -p $OUT/logs $OUT/dist
 status=0
 
-if [ -f .github/png-bundle.tar.xz.b64 ]; then base64 -d .github/png-bundle.tar.xz.b64 | tar xJf -; fi
+# Trimmable Tools: files not in this repo (textures and unchanged sources) come from Apollo's
+# original MIT-licensed repository at a pinned commit. Files in this repo always win.
+if [ -d trimmable-tools ]; then
+  git clone -q https://github.com/Apollounknowndev/trimmable-tools.git /tmp/tt-orig && git -C /tmp/tt-orig checkout -q 80b27439ffde49a5b9264469856b37e043dd37aa
+  mkdir -p trimmable-tools/src/main
+  (cd /tmp/tt-orig/src/common/main && find java resources -type f ! -path '*datapatched*') | while read f; do
+    [ -e "trimmable-tools/src/main/$f" ] || { mkdir -p "$(dirname trimmable-tools/src/main/$f)"; cp "/tmp/tt-orig/src/common/main/$f" "trimmable-tools/src/main/$f"; }
+  done
+fi
 
 for m in merge-enchantments trimmable-tools; do
   if [ -f "$m/build.gradle" ]; then

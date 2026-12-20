@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "trimmable_tools",
+  "version": "${version}",
+  "name": "Trimmable Tools",
+  "description": "Trim your tools! Unofficial personal port of Apollo's mod to Minecraft 26.4.1.",
+  "authors": ["Apollo", "DawnKiro"],
+  "contributors": ["_humanoid (textures)"],
+  "license": "MIT",
+  "icon": "pack.png",
+  "environment": "*",
+  "entrypoints": { "client": ["dev.worldgen.trimmable.tools.fabric.TrimmableToolsFabric"] },
+  "mixins": ["trimmable_tools.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
