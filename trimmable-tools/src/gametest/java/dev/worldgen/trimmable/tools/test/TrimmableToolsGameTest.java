@@ -18,7 +18,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -70,13 +69,13 @@ public class TrimmableToolsGameTest {
 		ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("equipment/trial_chamber_melee"));
 		LootTable table = level.getServer().reloadableRegistries().getLootTable(key);
 		check(helper, table != LootTable.EMPTY, "equipment/trial_chamber_melee failed to load");
-		var zombie = helper.spawn(EntityType.ZOMBIE, 1, 2, 1);
+		Player wearer = helper.makeMockPlayer(GameType.SURVIVAL);
 		int swords = 0;
 		int trimmed = 0;
 		for (int i = 0; i < 40; i++) {
 			LootParams params = new LootParams.Builder(level)
-				.withParameter(LootContextParams.ORIGIN, zombie.position())
-				.withParameter(LootContextParams.THIS_ENTITY, zombie)
+				.withParameter(LootContextParams.ORIGIN, wearer.position())
+				.withParameter(LootContextParams.THIS_ENTITY, wearer)
 				.create(LootContextParamSets.EQUIPMENT);
 			for (ItemStack stack : table.getRandomItems(params)) {
 				if (!stack.is(ItemTags.SWORDS)) continue;
@@ -85,7 +84,6 @@ public class TrimmableToolsGameTest {
 				if (trim != null && trim.material().is(Identifier.withDefaultNamespace("copper"))) trimmed++;
 			}
 		}
-		zombie.discard();
 		check(helper, swords > 0, "the table rolled no swords");
 		check(helper, trimmed == swords, trimmed + " of " + swords + " swords were copper-trimmed, expected all");
 		helper.succeed();
