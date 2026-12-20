@@ -13,3 +13,5 @@ net/minecraft/resources/FileToIdConverter.java
 net/minecraft/server/packs/resources/Resource.java
 net/minecraft/util/ARGB.java
 com/mojang/blaze3d/platform/NativeImage.java
+net/minecraft/client/resources/palette
+net/minecraft/client/renderer/texture/atlas/sources/LazyLoadedImage.java
