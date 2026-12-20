@@ -54,4 +54,19 @@ fi
 
 for j in $OUT/dist/*.jar; do [ -f "$j" ] && base64 -w0 "$j" > "$j.b64"; done
 echo "overall=$status" >> $OUT/logs/summary.txt
+
+# When everything passes, keep the two ready-to-use jars in one folder on main.
+if [ $status -eq 0 ]; then
+  mkdir -p mod-jars
+  rm -f mod-jars/*.jar
+  cp $OUT/dist/merge-enchantments-fabric-*.jar mod-jars/merge-enchantments-fabric-26.4.1.jar
+  cp $OUT/dist/trimmable-tools-fabric-*.jar mod-jars/trimmable-tools-fabric-2.1.1-26.4.1.jar
+  git config user.name "build-bot"
+  git config user.email "build-bot@users.noreply.github.com"
+  git add mod-jars
+  if ! git diff --cached --quiet; then
+    git commit -q -m "Update mod jars" && git push -q origin HEAD:main >> $OUT/logs/summary.txt 2>&1
+    echo "mod-jars updated" >> $OUT/logs/summary.txt
+  fi
+fi
 exit $status
