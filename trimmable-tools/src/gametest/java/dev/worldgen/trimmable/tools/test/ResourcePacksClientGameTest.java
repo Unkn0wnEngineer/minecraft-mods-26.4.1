@@ -84,6 +84,19 @@ public class ResourcePacksClientGameTest implements FabricClientGameTest {
 		sp.getServer().runCommand("execute as @p at @s anchored eyes run particle minecraft:sweep_attack ^ ^-0.4 ^1.8 0 0 0 0 1 force");
 	}
 
+	private static boolean reloading(Minecraft client) {
+		for (java.lang.reflect.Method m : Minecraft.class.getMethods()) {
+			if (m.getParameterCount() == 0 && m.getReturnType().getSimpleName().equals("Overlay")) {
+				try {
+					return m.invoke(client) != null;
+				} catch (ReflectiveOperationException e) {
+					return false;
+				}
+			}
+		}
+		return false;
+	}
+
 	/** Selects exactly the given packs on top of the defaults and waits for the resource reload. */
 	private static void enable(ClientGameTestContext context, String scythe, String fire) {
 		context.runOnClient(client -> {
@@ -99,8 +112,9 @@ public class ResourcePacksClientGameTest implements FabricClientGameTest {
 			client.options.updateResourcePacks(repo);
 		});
 		context.waitTicks(5);
-		context.waitFor(client -> client.getOverlay() == null, 2400);
-		context.waitTicks(20);
+		// Wait for the reload screen to close. Found by type so it survives method renames between versions.
+		context.waitFor(client -> !reloading(client), 2400);
+		context.waitTicks(100);
 		context.runOnClient(client -> {
 			String sel = String.join(", ", client.getResourcePackRepository().getSelectedIds());
 			System.out.println("[rp-test] selected packs: " + sel);
