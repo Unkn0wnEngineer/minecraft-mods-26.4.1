@@ -44,6 +44,14 @@ if [ -f .github/inspect ]; then
   fi
 fi
 
+# Resource packs (built before the tests so the client test can load them).
+if [ -f resource-packs/build_packs.sh ]; then
+  bash resource-packs/build_packs.sh /tmp/rp > $OUT/logs/packs.log 2>&1
+  rc=$?
+  echo "packs build exit=$rc" >> $OUT/logs/summary.txt
+  [ $rc -ne 0 ] && status=1
+fi
+
 # Optional runtime tests.
 if [ -f .github/test.sh ]; then
   bash .github/test.sh > $OUT/logs/test.log 2>&1
@@ -61,6 +69,9 @@ if [ $status -eq 0 ]; then
   rm -f mod-jars/*.jar
   cp $OUT/dist/merge-enchantments-fabric-*.jar mod-jars/merge-enchantments-fabric-26.4.1.jar
   cp $OUT/dist/trimmable-tools-fabric-*.jar mod-jars/trimmable-tools-fabric-2.1.1-26.4.1.jar
+  # Ready-to-use resource packs built above.
+  rm -f mod-jars/*.zip
+  cp /tmp/rp/*.zip mod-jars/ 2>/dev/null
   git config user.name "build-bot"
   git config user.email "build-bot@users.noreply.github.com"
   git add mod-jars

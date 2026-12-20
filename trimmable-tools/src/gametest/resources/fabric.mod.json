@@ -5,7 +5,12 @@
   "name": "Trimmable Tools tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["dev.worldgen.trimmable.tools.test.TrimmableToolsGameTest"],
-    "fabric-client-gametest": ["dev.worldgen.trimmable.tools.test.TrimmableToolsClientGameTest"]
+    "fabric-gametest": [
+      "dev.worldgen.trimmable.tools.test.TrimmableToolsGameTest"
+    ],
+    "fabric-client-gametest": [
+      "dev.worldgen.trimmable.tools.test.TrimmableToolsClientGameTest",
+      "dev.worldgen.trimmable.tools.test.ResourcePacksClientGameTest"
+    ]
   }
 }
