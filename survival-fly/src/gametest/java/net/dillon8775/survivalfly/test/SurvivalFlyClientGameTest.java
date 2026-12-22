@@ -159,8 +159,8 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 			context.runOnClient(c -> c.gui.setScreen(new KeyBindsScreen(null, c.options)));
 			context.waitTicks(5);
 			context.getInput().setCursorPos(640, 360);
-			for (int i = 0; i < 60; i++) context.getInput().scroll(-1);
-			context.waitTicks(5);
+			for (int i = 0; i < 20; i++) { context.getInput().scroll(-100); context.waitTicks(1); }
+			context.waitTicks(10);
 			context.takeScreenshot("survivalfly-keybinds");
 			context.setScreen(() -> null);
 		}

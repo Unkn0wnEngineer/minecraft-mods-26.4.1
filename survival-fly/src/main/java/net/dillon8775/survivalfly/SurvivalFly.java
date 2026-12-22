@@ -74,8 +74,8 @@ public class SurvivalFly implements ModInitializer {
 
 	/** Speed as a share of the maximum, for display. 0.05 shows as 25%. */
 	public static String percent(float speed) {
-		float p = speed / MAX_SPEED * 100.0f;
-		return p == Math.round(p) ? Integer.toString(Math.round(p)) : String.format(java.util.Locale.ROOT, "%.1f", p);
+		long tenths = Math.round(speed / MAX_SPEED * 1000.0);
+		return tenths % 10 == 0 ? Long.toString(tenths / 10) : (tenths / 10) + "." + (tenths % 10);
 	}
 
 	public static void setEnabled(Player player, boolean on) {
