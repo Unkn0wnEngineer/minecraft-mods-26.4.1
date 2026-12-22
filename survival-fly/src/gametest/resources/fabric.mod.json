@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "survival-fly-test",
+  "version": "1.0.0",
+  "name": "Survival Fly tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["net.dillon8775.survivalfly.test.SurvivalFlyGameTest"],
+    "fabric-client-gametest": ["net.dillon8775.survivalfly.test.SurvivalFlyClientGameTest"]
+  }
+}

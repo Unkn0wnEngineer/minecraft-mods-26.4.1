@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "survivalfly",
+  "version": "${version}",
+  "name": "Survival Fly",
+  "description": "Creative-style flight in Survival. Ctrl + Alt + F toggles flight (no fall damage while on). Scroll while flying sets flight speed from 0% to 100% (default 30%). Personal replica of Dillon8775's mod for Minecraft 26.4.1.",
+  "authors": ["Dillon8775"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.dillon8775.survivalfly.SurvivalFly"],
+    "client": ["net.dillon8775.survivalfly.client.SurvivalFlyClient"]
+  },
+  "mixins": ["survivalfly.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

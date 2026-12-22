@@ -1,0 +1,9 @@
+{
+  "key.survivalfly.toggle_flight": "Toggle Flight (with Ctrl + Alt)",
+  "key.category.survivalfly.survivalfly": "Survival Fly",
+  "key.categories.survivalfly.survivalfly": "Survival Fly",
+  "survivalfly.flight.on": "Flight enabled",
+  "survivalfly.flight.off": "Flight disabled",
+  "survivalfly.speed": "Flight speed: %s%%",
+  "survivalfly.not_installed": "Survival Fly is not installed on this server"
+}

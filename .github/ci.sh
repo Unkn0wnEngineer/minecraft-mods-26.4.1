@@ -17,7 +17,7 @@ if [ -d trimmable-tools ]; then
   done
 fi
 
-for m in merge-enchantments trimmable-tools; do
+for m in merge-enchantments trimmable-tools survival-fly; do
   if [ -f "$m/build.gradle" ]; then
     (cd $m && gradle build --stacktrace --no-configuration-cache) > $OUT/logs/$m.log 2>&1
     rc=$?
@@ -63,12 +63,13 @@ fi
 for j in $OUT/dist/*.jar; do [ -f "$j" ] && base64 -w0 "$j" > "$j.b64"; done
 echo "overall=$status" >> $OUT/logs/summary.txt
 
-# When everything passes, keep the two ready-to-use jars in one folder on main.
+# When everything passes, keep the ready-to-use jars in one folder on main.
 if [ $status -eq 0 ]; then
   mkdir -p mod-jars
   rm -f mod-jars/*.jar
   cp $OUT/dist/merge-enchantments-fabric-*.jar mod-jars/merge-enchantments-fabric-26.4.1.jar
   cp $OUT/dist/trimmable-tools-fabric-*.jar mod-jars/trimmable-tools-fabric-2.1.1-26.4.1.jar
+  cp $OUT/dist/survival-fly-fabric-*.jar mod-jars/survival-fly-fabric-26.4.1.jar
   # Ready-to-use resource packs built above.
   rm -f mod-jars/*.zip
   cp /tmp/rp/*.zip mod-jars/ 2>/dev/null
