@@ -41,7 +41,7 @@ public class SurvivalFlyClient implements ClientModInitializer {
 		load();
 		ClientTickEvents.START_CLIENT_TICK.register(client -> {
 			while (TOGGLE.consumeClick()) {
-				if (client.player == null || client.screen != null) continue;
+				if (client.player == null || client.gui.screen() != null) continue;
 				if (!(client.hasControlDown() && client.hasAltDown())) continue;
 				// The combo uses F, which also swaps hands. Drop that swap so Ctrl + Alt + F only toggles flight.
 				while (client.options.keySwapOffhand.consumeClick()) { }
@@ -66,7 +66,7 @@ public class SurvivalFlyClient implements ClientModInitializer {
 	public static boolean onScroll(double vertical) {
 		Minecraft client = Minecraft.getInstance();
 		LocalPlayer player = client.player;
-		if (player == null || client.screen != null || player.isCreative() || player.isSpectator()) return false;
+		if (player == null || client.gui.screen() != null || player.isCreative() || player.isSpectator()) return false;
 		if (!player.getAbilities().mayfly || !player.getAbilities().flying) return false;
 		scrollRemainder += vertical;
 		int notches = (int) scrollRemainder;
