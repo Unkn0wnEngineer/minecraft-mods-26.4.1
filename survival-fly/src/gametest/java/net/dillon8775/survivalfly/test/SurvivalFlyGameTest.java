@@ -23,7 +23,7 @@ public class SurvivalFlyGameTest {
 		check(helper, !player.getAbilities().mayfly, "survival player starts without flight");
 		SurvivalFly.setEnabled(player, true);
 		check(helper, player.getAbilities().mayfly, "flight on: player may fly");
-		check(helper, near(player.getAbilities().getFlyingSpeed(), 0.05f), "default 30% is vanilla creative speed (0.05), got " + player.getAbilities().getFlyingSpeed());
+		check(helper, near(player.getAbilities().getFlyingSpeed(), 0.05f), "default is the vanilla speed (0.05), got " + player.getAbilities().getFlyingSpeed());
 		player.getAbilities().flying = true;
 		SurvivalFly.setEnabled(player, false);
 		check(helper, !player.getAbilities().mayfly, "flight off: player may not fly");
@@ -33,19 +33,19 @@ public class SurvivalFlyGameTest {
 	}
 
 	@GameTest
-	public void speedRangeZeroToHundred(GameTestHelper helper) {
+	public void speedUsesSpectatorScale(GameTestHelper helper) {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		SurvivalFly.setEnabled(player, true);
-		SurvivalFly.setSpeed(player, 100);
-		check(helper, near(player.getAbilities().getFlyingSpeed(), 0.05f * 100 / 30), "100% speed");
-		SurvivalFly.setSpeed(player, 15);
-		check(helper, player.getAbilities().getFlyingSpeed() < 0.05f, "below 30% is slower than default");
-		SurvivalFly.setSpeed(player, 0);
-		check(helper, player.getAbilities().getFlyingSpeed() == 0f, "0% halts movement");
-		SurvivalFly.setSpeed(player, 250);
-		check(helper, SurvivalFly.getSpeed(player) == 100, "speed is capped at 100%");
-		SurvivalFly.setSpeed(player, -20);
-		check(helper, SurvivalFly.getSpeed(player) == 0, "speed is floored at 0%");
+		SurvivalFly.setSpeed(player, 0.2f);
+		check(helper, near(player.getAbilities().getFlyingSpeed(), 0.2f), "maximum is Spectator's 0.2");
+		SurvivalFly.setSpeed(player, 0.0f);
+		check(helper, player.getAbilities().getFlyingSpeed() == 0f, "0 halts movement");
+		SurvivalFly.setSpeed(player, 5.0f);
+		check(helper, near(SurvivalFly.getSpeed(player), 0.2f), "speed is capped at 0.2");
+		SurvivalFly.setSpeed(player, -1.0f);
+		check(helper, SurvivalFly.getSpeed(player) == 0f, "speed is floored at 0");
+		check(helper, SurvivalFly.percent(0.05f).equals("25"), "0.05 shows as 25%");
+		check(helper, SurvivalFly.percent(0.055f).equals("27.5"), "0.055 shows as 27.5%");
 		SurvivalFly.setEnabled(player, false);
 		helper.succeed();
 	}

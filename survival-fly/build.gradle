@@ -2,10 +2,15 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 base { archivesName = "survival-fly-fabric" }
+repositories {
+	maven { name = "TerraformersMC"; url = "https://maven.terraformersmc.com/releases/" }
+}
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Mod Menu is optional at runtime; only its API is needed to compile the Configure button.
+	compileOnly("com.terraformersmc:modmenu:22.0.0-rc.3") { transitive = false }
 }
 processResources {
 	def version = project.version

@@ -21,16 +21,18 @@ import net.minecraft.world.entity.player.Player;
  *
  * ON: the player may fly like in Creative (double tap jump). Vanilla skips fall damage for any player allowed to fly.
  * OFF: flight is removed at once, the player drops, and normal fall damage applies from that point.
- * Speed: 0 to 100 percent. 30 percent is vanilla Creative speed, 0 stops all movement in the air.
+ * Speed: the Spectator mode scale. 0.05 is the vanilla default, 0.2 the maximum, 0 stops all movement in the air.
  */
 public class SurvivalFly implements ModInitializer {
 	public static final String MOD_ID = "survivalfly";
-	public static final int DEFAULT_SPEED = 30;
-	public static final float VANILLA_FLY_SPEED = 0.05f;
+	public static final float DEFAULT_SPEED = 0.05f;
+	public static final float MAX_SPEED = 0.2f;
+	/** Spectator mode's change per mouse wheel notch. */
+	public static final float SPEED_STEP = 0.005f;
 
 	private static final Set<UUID> ENABLED = new HashSet<>();
 	private static final Set<UUID> MANAGED = new HashSet<>();
-	private static final Map<UUID, Integer> SPEED = new HashMap<>();
+	private static final Map<UUID, Float> SPEED = new HashMap<>();
 
 	@Override
 	public void onInitialize() {
@@ -61,16 +63,19 @@ public class SurvivalFly implements ModInitializer {
 		return ENABLED.contains(player.getUUID());
 	}
 
-	public static int getSpeed(Player player) {
+	public static float getSpeed(Player player) {
 		return SPEED.getOrDefault(player.getUUID(), DEFAULT_SPEED);
 	}
 
-	public static float flyingSpeedFor(int percent) {
-		return VANILLA_FLY_SPEED * clamp(percent) / DEFAULT_SPEED;
+	public static float clamp(float speed) {
+		if (Float.isNaN(speed)) return DEFAULT_SPEED;
+		return Math.clamp(speed, 0.0f, MAX_SPEED);
 	}
 
-	public static int clamp(int percent) {
-		return Math.max(0, Math.min(100, percent));
+	/** Speed as a share of the maximum, for display. 0.05 shows as 25%. */
+	public static String percent(float speed) {
+		float p = speed / MAX_SPEED * 100.0f;
+		return p == Math.round(p) ? Integer.toString(Math.round(p)) : String.format(java.util.Locale.ROOT, "%.1f", p);
 	}
 
 	public static void setEnabled(Player player, boolean on) {
@@ -79,8 +84,8 @@ public class SurvivalFly implements ModInitializer {
 		apply(player);
 	}
 
-	public static void setSpeed(Player player, int percent) {
-		SPEED.put(player.getUUID(), clamp(percent));
+	public static void setSpeed(Player player, float speed) {
+		SPEED.put(player.getUUID(), clamp(speed));
 		apply(player);
 	}
 
@@ -93,7 +98,7 @@ public class SurvivalFly implements ModInitializer {
 		UUID id = player.getUUID();
 		Abilities abilities = player.getAbilities();
 		if (isEnabled(player) && survival(player)) {
-			float target = flyingSpeedFor(getSpeed(player));
+			float target = getSpeed(player);
 			if (!abilities.mayfly || abilities.getFlyingSpeed() != target) {
 				abilities.mayfly = true;
 				abilities.setFlyingSpeed(target);
@@ -105,7 +110,7 @@ public class SurvivalFly implements ModInitializer {
 				abilities.mayfly = false;
 				abilities.flying = false;
 			}
-			abilities.setFlyingSpeed(VANILLA_FLY_SPEED);
+			abilities.setFlyingSpeed(DEFAULT_SPEED);
 			player.onUpdateAbilities();
 		}
 	}

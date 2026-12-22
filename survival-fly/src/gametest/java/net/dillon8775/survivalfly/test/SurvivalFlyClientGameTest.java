@@ -2,20 +2,28 @@ package net.dillon8775.survivalfly.test;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.dillon8775.survivalfly.SurvivalFly;
 import net.dillon8775.survivalfly.client.SurvivalFlyClient;
+import net.dillon8775.survivalfly.client.SurvivalFlyConfig;
+import net.dillon8775.survivalfly.client.SurvivalFlyScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Abilities;
 
-/** Real game, Survival world: Ctrl + Alt + F, mouse wheel, and plain F still swapping hands. */
+/** Real game, Survival world: toggle key, Spectator-style wheel speed, the scroll setting, and the menus. */
 @SuppressWarnings("UnstableApiUsage")
 public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 	private static void check(boolean condition, String message) {
 		if (!condition) throw new AssertionError(message);
 		System.out.println("[survivalfly-test] PASS " + message);
+	}
+
+	private static boolean near(float a, float b) {
+		return Math.abs(a - b) < 1.0e-5f;
 	}
 
 	private static Abilities server(TestSingleplayerContext sp) {
@@ -39,6 +47,18 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 		context.waitTicks(5);
 	}
 
+	private static void scroll(ClientGameTestContext context, int notches) {
+		for (int i = 0; i < Math.abs(notches); i++) {
+			context.getInput().scroll(Math.signum(notches));
+			context.waitTicks(1);
+		}
+		context.waitTicks(5);
+	}
+
+	private static int slot(ClientGameTestContext context) {
+		return context.computeOnClient(c -> c.player.getInventory().getSelectedSlot());
+	}
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.getInput().resizeWindow(1280, 720);
@@ -50,54 +70,99 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 			sp.getServer().runCommand("give @a minecraft:stick");
 			context.waitTicks(10);
 			check(!server(sp).mayfly, "survival player starts without flight");
+			check(SurvivalFlyClient.TOGGLE.getCategory() == SurvivalFlyClient.CATEGORY, "Toggle Flight sits in its own Survival Fly key category");
 
 			comboF(context);
 			check(server(sp).mayfly, "Ctrl+Alt+F turns flight on (server)");
 			check(context.computeOnClient(c -> c.player.getAbilities().mayfly), "Ctrl+Alt+F turns flight on (client)");
 			check(context.computeOnClient(c -> c.player.getOffhandItem().isEmpty()), "Ctrl+Alt+F does not swap hands");
 
-			// start flying the normal way: double tap jump, then hold jump to climb
+			// default setting: on the ground the wheel still picks hotbar slots
+			int s0 = slot(context);
+			scroll(context, 1);
+			check(slot(context) != s0, "default: on the ground the wheel changes the hotbar slot");
+			check(near(SurvivalFlyClient.speed(), 0.05f), "default: on the ground the wheel leaves flight speed alone");
+			scroll(context, -1);
+
+			// take off: double tap jump, then hold jump to climb
 			context.getInput().holdKeyFor(o -> o.keyJump, 2);
 			context.waitTicks(2);
 			context.getInput().holdKeyFor(o -> o.keyJump, 2);
-			state(context, sp, "after double tap");
 			context.getInput().holdKeyFor(o -> o.keyJump, 15);
 			context.waitTicks(10);
 			state(context, sp, "after climbing");
 			check(server(sp).flying, "player is flying");
-			int slot = context.computeOnClient(c -> c.player.getInventory().getSelectedSlot());
-			for (int i = 0; i < 4; i++) { context.getInput().scroll(1); context.waitTicks(1); }
-			context.waitTicks(5);
-			check(SurvivalFlyClient.speed() == 50, "scroll up 4 notches: 30% -> 50%, got " + SurvivalFlyClient.speed());
-			check(Math.abs(server(sp).getFlyingSpeed() - 0.05f * 50 / 30) < 1e-5, "server speed matches 50%");
-			check(context.computeOnClient(c -> c.player.getInventory().getSelectedSlot()) == slot, "scrolling while flying leaves the hotbar alone");
-			context.takeScreenshot("survivalfly-speed-50");
-			for (int i = 0; i < 25; i++) { context.getInput().scroll(-1); context.waitTicks(1); }
-			context.waitTicks(5);
-			check(SurvivalFlyClient.speed() == 0, "scroll down: stops at 0%");
-			check(server(sp).getFlyingSpeed() == 0f, "0% means no movement");
+
+			int s1 = slot(context);
+			scroll(context, 4);
+			check(near(SurvivalFlyClient.speed(), 0.07f), "Spectator step: 4 notches up = 0.05 + 4 x 0.005 = 0.07, got " + SurvivalFlyClient.speed());
+			check(near(server(sp).getFlyingSpeed(), 0.07f), "server speed matches");
+			check(near(context.computeOnClient(c -> c.player.getAbilities().getFlyingSpeed()), 0.07f), "client speed matches");
+			check(slot(context) == s1, "scrolling while flying leaves the hotbar alone");
+			context.takeScreenshot("survivalfly-speed-35");
+			scroll(context, 40);
+			check(near(SurvivalFlyClient.speed(), 0.2f), "Spectator maximum: stops at 0.2 (100%)");
+			scroll(context, -50);
+			check(SurvivalFlyClient.speed() == 0f, "scroll down: stops at 0");
+			check(server(sp).getFlyingSpeed() == 0f, "0 means no movement");
 			context.getInput().holdKeyFor(InputConstants.KEY_W, 20);
 			double y0 = context.computeOnClient(c -> c.player.getY());
 			double x0 = context.computeOnClient(c -> c.player.getX() + c.player.getZ());
 			context.getInput().holdKeyFor(InputConstants.KEY_W, 20);
 			double moved = Math.abs(context.computeOnClient(c -> c.player.getX() + c.player.getZ()) - x0);
-			check(moved < 0.01, "at 0% holding W does not move the player, moved " + moved);
-			check(Math.abs(context.computeOnClient(c -> c.player.getY()) - y0) < 0.01, "at 0% the player stays in the air");
-			context.takeScreenshot("survivalfly-speed-0");
-			for (int i = 0; i < 6; i++) { context.getInput().scroll(1); context.waitTicks(1); }
-			context.waitTicks(5);
-			check(SurvivalFlyClient.speed() == 30, "scroll back to default 30%");
+			check(moved < 0.01, "at 0 holding W does not move the player, moved " + moved);
+			check(Math.abs(context.computeOnClient(c -> c.player.getY()) - y0) < 0.01, "at 0 the player stays in the air");
+			scroll(context, 10);
+			check(near(SurvivalFlyClient.speed(), 0.05f), "10 notches back up = default 0.05 (25%)");
 
 			comboF(context);
 			check(!server(sp).mayfly && !server(sp).flying, "Ctrl+Alt+F again turns flight off and the player drops");
 			context.waitTicks(40);
 			check(context.computeOnClient(c -> c.player.onGround()), "player fell back to the ground");
-			context.takeScreenshot("survivalfly-off");
 
-			// plain F still swaps hands
+			// plain F still swaps hands while Ctrl + Alt is required
 			context.getInput().pressKey(InputConstants.KEY_F);
 			context.waitTicks(5);
 			check(context.computeOnClient(c -> !c.player.getOffhandItem().isEmpty()), "plain F still swaps hands");
+			check(!server(sp).mayfly, "plain F does not toggle flight while Ctrl + Alt is required");
+
+			// setting: wheel controls speed whenever flight is on (also on the ground)
+			context.runOnClient(c -> SurvivalFlyConfig.speedScroll = SurvivalFlyConfig.SpeedScroll.WHILE_FLIGHT_ON);
+			comboF(context);
+			check(server(sp).mayfly, "flight back on");
+			int s2 = slot(context);
+			scroll(context, 2);
+			check(near(SurvivalFlyClient.speed(), 0.06f), "setting on: wheel changes speed on the ground");
+			check(slot(context) == s2, "setting on: hotbar unchanged");
+			scroll(context, -2);
+			context.runOnClient(c -> SurvivalFlyConfig.speedScroll = SurvivalFlyConfig.SpeedScroll.WHILE_FLYING);
+			comboF(context);
+			check(!server(sp).mayfly, "flight off");
+
+			// rebind: any key, alone
+			context.runOnClient(c -> {
+				SurvivalFlyConfig.requireCtrlAlt = false;
+				SurvivalFlyClient.TOGGLE.setKey(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_G));
+				net.minecraft.client.KeyMapping.resetMapping();
+			});
+			context.getInput().pressKey(InputConstants.KEY_G);
+			context.waitTicks(5);
+			check(server(sp).mayfly, "rebound to G with Ctrl + Alt off: G alone turns flight on");
+			context.getInput().pressKey(InputConstants.KEY_G);
+			context.waitTicks(5);
+			check(!server(sp).mayfly, "G alone turns flight off");
+
+			// menus
+			context.setScreen(() -> new SurvivalFlyScreen(null));
+			context.waitTicks(5);
+			context.takeScreenshot("survivalfly-settings");
+			context.runOnClient(c -> c.gui.setScreen(new KeyBindsScreen(null, c.options)));
+			context.waitTicks(5);
+			context.getInput().setCursorPos(640, 360);
+			for (int i = 0; i < 60; i++) context.getInput().scroll(-1);
+			context.waitTicks(5);
+			context.takeScreenshot("survivalfly-keybinds");
+			context.setScreen(() -> null);
 		}
 	}
 }
