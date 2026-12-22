@@ -55,7 +55,6 @@ public class SurvivalFlyScreen extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		this.extractBackground(graphics);
 		super.extractRenderState(graphics);
 		String title = this.title.getString();
 		graphics.text(this.font, title, (this.width - this.font.width(title)) / 2, 20, -1);
