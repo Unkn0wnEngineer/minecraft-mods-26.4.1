@@ -25,6 +25,11 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 		});
 	}
 
+	private static void state(ClientGameTestContext context, TestSingleplayerContext sp, String when) {
+		String c = context.computeOnClient(m -> "client flying=" + m.player.getAbilities().flying + " mayfly=" + m.player.getAbilities().mayfly + " onGround=" + m.player.onGround() + " y=" + m.player.getY());
+		System.out.println("[survivalfly-test] STATE " + when + ": " + c + " server flying=" + server(sp).flying);
+	}
+
 	private static void comboF(ClientGameTestContext context) {
 		context.getInput().holdControl();
 		context.getInput().holdAlt();
@@ -52,12 +57,13 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 			check(context.computeOnClient(c -> c.player.getOffhandItem().isEmpty()), "Ctrl+Alt+F does not swap hands");
 
 			// start flying the normal way: double tap jump, then hold jump to climb
-			context.getInput().pressKey(o -> o.keyJump);
+			context.getInput().holdKeyFor(o -> o.keyJump, 2);
 			context.waitTicks(2);
-			context.getInput().pressKey(o -> o.keyJump);
-			context.waitTicks(2);
+			context.getInput().holdKeyFor(o -> o.keyJump, 2);
+			state(context, sp, "after double tap");
 			context.getInput().holdKeyFor(o -> o.keyJump, 15);
 			context.waitTicks(10);
+			state(context, sp, "after climbing");
 			check(server(sp).flying, "player is flying");
 			int slot = context.computeOnClient(c -> c.player.getInventory().getSelectedSlot());
 			for (int i = 0; i < 4; i++) { context.getInput().scroll(1); context.waitTicks(1); }
