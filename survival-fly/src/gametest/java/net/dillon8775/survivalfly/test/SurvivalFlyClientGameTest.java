@@ -51,9 +51,12 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 			check(context.computeOnClient(c -> c.player.getAbilities().mayfly), "Ctrl+Alt+F turns flight on (client)");
 			check(context.computeOnClient(c -> c.player.getOffhandItem().isEmpty()), "Ctrl+Alt+F does not swap hands");
 
-			// start flying, like a double tap of jump
-			context.runOnClient(c -> { c.player.getAbilities().flying = true; c.player.onUpdateAbilities(); });
-			sp.getServer().runCommand("tp @a ~ ~6 ~");
+			// start flying the normal way: double tap jump, then hold jump to climb
+			context.getInput().pressKey(o -> o.keyJump);
+			context.waitTicks(2);
+			context.getInput().pressKey(o -> o.keyJump);
+			context.waitTicks(2);
+			context.getInput().holdKeyFor(o -> o.keyJump, 15);
 			context.waitTicks(10);
 			check(server(sp).flying, "player is flying");
 			int slot = context.computeOnClient(c -> c.player.getInventory().getSelectedSlot());
