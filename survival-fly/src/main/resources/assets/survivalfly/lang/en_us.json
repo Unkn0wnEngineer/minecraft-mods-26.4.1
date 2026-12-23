@@ -2,8 +2,6 @@
   "key.category.survivalfly.survivalfly": "Survival Fly",
   "key.survivalfly.toggle_flight": "Toggle Flight",
   "key.survivalfly.settings": "Survival Fly Settings",
-  "survivalfly.flight.on": "Flight enabled",
-  "survivalfly.flight.off": "Flight disabled",
   "survivalfly.speed": "Flight speed: %s%%",
   "survivalfly.not_installed": "Survival Fly is not installed on this server",
   "survivalfly.settings.title": "Survival Fly Settings",
@@ -11,9 +9,7 @@
   "survivalfly.settings.scroll.while_flying": "While flying",
   "survivalfly.settings.scroll.while_flight_on": "Whenever flight is on",
   "survivalfly.settings.scroll.tooltip": "While flying: the mouse wheel changes flight speed only while you are in the air flying. Whenever flight is on: it also changes speed on the ground, instead of switching hotbar slots.",
-  "survivalfly.settings.ctrl_alt": "Hold Ctrl + Alt with Toggle Flight key: %s",
-  "survivalfly.settings.ctrl_alt.tooltip": "On: Ctrl + Alt + the Toggle Flight key (Ctrl + Alt + F by default). Off: the Toggle Flight key alone turns flight on and off.",
   "survivalfly.settings.speed": "Flight speed: %s%% (click to reset)",
   "survivalfly.settings.speed.tooltip": "Same scale as Spectator mode. 25% is the normal flying speed, 100% the fastest, 0% holds you still.",
-  "survivalfly.settings.keys_hint": "Pick your keys in Options > Controls > Key Binds > Survival Fly"
+  "survivalfly.settings.keys_hint": "Keys: Options > Controls > Key Binds > Survival Fly. On F, hold Ctrl + Alt."
 }

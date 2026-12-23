@@ -74,6 +74,7 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 
 			comboF(context);
 			check(server(sp).mayfly, "Ctrl+Alt+F turns flight on (server)");
+			context.takeScreenshot("survivalfly-chat-on");
 			check(context.computeOnClient(c -> c.player.getAbilities().mayfly), "Ctrl+Alt+F turns flight on (client)");
 			check(context.computeOnClient(c -> c.player.getOffhandItem().isEmpty()), "Ctrl+Alt+F does not swap hands");
 
@@ -117,6 +118,7 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 
 			comboF(context);
 			check(!server(sp).mayfly && !server(sp).flying, "Ctrl+Alt+F again turns flight off and the player drops");
+			context.takeScreenshot("survivalfly-chat-off");
 			context.waitTicks(40);
 			check(context.computeOnClient(c -> c.player.onGround()), "player fell back to the ground");
 
@@ -124,7 +126,7 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_F);
 			context.waitTicks(5);
 			check(context.computeOnClient(c -> !c.player.getOffhandItem().isEmpty()), "plain F still swaps hands");
-			check(!server(sp).mayfly, "plain F does not toggle flight while Ctrl + Alt is required");
+			check(!server(sp).mayfly, "plain F (shared with swap hands) does not toggle flight");
 
 			// setting: wheel controls speed whenever flight is on (also on the ground)
 			context.runOnClient(c -> SurvivalFlyConfig.speedScroll = SurvivalFlyConfig.SpeedScroll.WHILE_FLIGHT_ON);
@@ -141,16 +143,27 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 
 			// rebind: any key, alone
 			context.runOnClient(c -> {
-				SurvivalFlyConfig.requireCtrlAlt = false;
 				SurvivalFlyClient.TOGGLE.setKey(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_G));
 				net.minecraft.client.KeyMapping.resetMapping();
 			});
 			context.getInput().pressKey(InputConstants.KEY_G);
 			context.waitTicks(5);
-			check(server(sp).mayfly, "rebound to G with Ctrl + Alt off: G alone turns flight on");
+			check(server(sp).mayfly, "rebound to G (not shared): G alone turns flight on");
 			context.getInput().pressKey(InputConstants.KEY_G);
 			context.waitTicks(5);
 			check(!server(sp).mayfly, "G alone turns flight off");
+
+			// Control + Option on a Mac arrives as the physical Control and Alt keys: use the right-hand ones here
+			context.runOnClient(c -> { SurvivalFlyClient.TOGGLE.setKey(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_F)); net.minecraft.client.KeyMapping.resetMapping(); });
+			context.getInput().holdKey(InputConstants.KEY_RCONTROL);
+			context.getInput().holdKey(InputConstants.KEY_RALT);
+			context.getInput().pressKey(InputConstants.KEY_F);
+			context.getInput().releaseKey(InputConstants.KEY_RALT);
+			context.getInput().releaseKey(InputConstants.KEY_RCONTROL);
+			context.waitTicks(5);
+			check(server(sp).mayfly, "right Ctrl + right Alt + F turns flight on");
+			comboF(context);
+			check(!server(sp).mayfly, "and off again");
 
 			// menus
 			context.setScreen(() -> new SurvivalFlyScreen(null));

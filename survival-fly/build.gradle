@@ -37,3 +37,17 @@ fabricApi {
 tasks.matching { it.name == 'runClientGameTest' }.configureEach {
 	jvmArgs '-Dfabric.client.gametest.disableNetworkSynchronizer=true'
 }
+
+// Production check: the real game launcher with the finished jar in a mods folder, exactly like an install.
+def gametestJar = tasks.register("gametestJar", Jar) {
+	from sourceSets.gametest.output
+	archiveClassifier = "gametest"
+}
+tasks.register("prodClient", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	mods.from(tasks.named("jar"))
+	mods.from(gametestJar)
+	mods.from(configurations.runtimeClasspath.filter { it.path.contains("net.fabricmc.fabric-api") })
+	jvmArgs.add("-Dfabric.client.gametest")
+	jvmArgs.add("-Dfabric.client.gametest.disableNetworkSynchronizer=true")
+	useXVFB = true
+}

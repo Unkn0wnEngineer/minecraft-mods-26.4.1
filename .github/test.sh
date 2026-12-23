@@ -23,5 +23,13 @@ find . -path '*screenshots*' -name '*.png' -exec cp {} $OUT/screenshots/ \;
 for f in $OUT/screenshots/*survivalfly*.png; do [ -f "$f" ] && base64 -w0 "$f" > "$f.b64"; done
 grep -n -E "survivalfly-test|AssertionError|Exception|FAILED|Mixin.*(error|fail)" $OUT/logs/survivalfly-client-gametest.log | cut -c1-400 | head -100 > $OUT/logs/survivalfly-client.highlights.txt
 echo "survivalfly client gametest exit=$rc2"
+# Same test again, but in a production install (real launcher, finished jar in mods/)
+gradle prodClient --stacktrace --no-configuration-cache > $OUT/logs/survivalfly-prod.log 2>&1
+rc3=$?
+grep -n -E "survivalfly-test|AssertionError|Exception|FAILED|Loading [0-9]+ mods|survivalfly" $OUT/logs/survivalfly-prod.log | cut -c1-400 | head -150 > $OUT/logs/survivalfly-prod.highlights.txt
+mkdir -p $OUT/screenshots/prod
+find build -path '*prod*' -name '*.png' -path '*screenshots*' -exec cp {} $OUT/screenshots/prod/ \;
+echo "survivalfly production client test exit=$rc3"
+[ $rc2 -eq 0 ] && rc2=$rc3
 [ $rc -ne 0 ] && exit $rc
 exit $rc2

@@ -28,8 +28,6 @@ public final class SurvivalFlyConfig {
 
 	public static float flightSpeed = SurvivalFly.DEFAULT_SPEED;
 	public static SpeedScroll speedScroll = SpeedScroll.WHILE_FLYING;
-	/** Ctrl + Alt must be held with the toggle key (the pre-26.3 Ctrl + Alt + F). Off: the key alone toggles. */
-	public static boolean requireCtrlAlt = true;
 
 	private SurvivalFlyConfig() { }
 
@@ -47,7 +45,6 @@ public final class SurvivalFlyConfig {
 				flightSpeed = SurvivalFly.clamp(v > SurvivalFly.MAX_SPEED ? v / 30.0f * SurvivalFly.DEFAULT_SPEED : v);
 			}
 			if (o.has("speedScroll")) speedScroll = SpeedScroll.valueOf(o.get("speedScroll").getAsString());
-			if (o.has("requireCtrlAlt")) requireCtrlAlt = o.get("requireCtrlAlt").getAsBoolean();
 		} catch (Exception e) {
 			// missing or unreadable file: keep defaults
 		}
@@ -57,7 +54,6 @@ public final class SurvivalFlyConfig {
 		JsonObject o = new JsonObject();
 		o.addProperty("flightSpeed", flightSpeed);
 		o.addProperty("speedScroll", speedScroll.name());
-		o.addProperty("requireCtrlAlt", requireCtrlAlt);
 		try (Writer w = Files.newBufferedWriter(file())) {
 			w.write(o.toString());
 		} catch (Exception ignored) { }

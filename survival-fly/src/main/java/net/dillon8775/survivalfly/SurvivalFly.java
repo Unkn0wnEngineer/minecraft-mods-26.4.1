@@ -10,6 +10,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Abilities;
@@ -45,7 +46,9 @@ public class SurvivalFly implements ModInitializer {
 				setSpeed(player, payload.speed());
 				boolean on = !isEnabled(player);
 				setEnabled(player, on);
-				player.sendOverlayMessage(Component.translatable(on ? "survivalfly.flight.on" : "survivalfly.flight.off"));
+				player.sendSystemMessage(on
+						? Component.literal("Flight On").withStyle(ChatFormatting.GREEN)
+						: Component.literal("Flight Off").withStyle(ChatFormatting.RED));
 			});
 		});
 		ServerPlayNetworking.registerGlobalReceiver(FlightPayloads.FlightSpeed.TYPE, (payload, context) -> {
