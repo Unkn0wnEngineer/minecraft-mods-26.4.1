@@ -1,0 +1,23 @@
+Note: switching to '0c6712ff450180308f696904d028a158418e45f8'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+done
+done
+total 252
+-rw-r--r-- 1 runner runner   9577 Dec 23 03:33 Fire_Hit_And_Sweep_Pixel_26.4.1.zip
+-rw-r--r-- 1 runner runner 237812 Dec 23 03:33 Fire_Hit_And_Sweep_Realistic_26.4.1.zip
+-rw-r--r-- 1 runner runner   3549 Dec 23 03:33 Netherite_Mace_Scythe_26.4.1.zip

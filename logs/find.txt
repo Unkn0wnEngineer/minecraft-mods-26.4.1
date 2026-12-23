@@ -1,0 +1,11 @@
+./net/minecraft/client/resources/model/cuboid/ItemModelGenerator.java
+./net/minecraft/client/resources/palette/Palette.java
+./net/minecraft/world/level/chunk/Palette.java
+./net/minecraft/client/resources/palette/PaletteMapping.java
+./net/minecraft/client/renderer/texture/atlas/sources/LazyLoadedImage.java
+./net/minecraft/client/renderer/texture/SpriteContents.java
+./net/minecraft/client/resources/metadata/animation/FrameSize.java
+./net/minecraft/gametest/framework/GameTestHelper.java
+./net/minecraft/client/resources/model/cuboid/FaceBakery.java
+./net/minecraft/client/resources/model/geometry/UnbakedGeometry.java
+./net/minecraft/client/resources/model/geometry/ItemQuads.java

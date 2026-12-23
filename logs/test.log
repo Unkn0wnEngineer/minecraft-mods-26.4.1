@@ -1,0 +1,3 @@
+client gametest exit=0
+survivalfly client gametest exit=0
+survivalfly production client test exit=0

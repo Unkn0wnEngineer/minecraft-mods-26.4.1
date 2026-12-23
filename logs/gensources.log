@@ -1,0 +1,14 @@
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :validateAccessWidener NO-SOURCE
+
+> Task :genSourcesWithVineflower
+Decompile cache stats: 7537 hits, 0 misses
+
+> Task :genSources
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797996769355.json
+
+BUILD SUCCESSFUL in 5s
+1 actionable task: 1 executed

@@ -1,0 +1,50 @@
+19:[03:35:04] [main/INFO]: Loading 54 mods:
+73:	- survivalfly 1.3.5+26.4.1-port.2
+90:com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+91:	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:67)
+98:Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+99:	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:186)
+121:[03:35:13] [Download-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+123:com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+132:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+159:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle
+163:[03:35:13] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1
+167:java.util.concurrent.CompletionException: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+168:	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+180:Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+202:java.lang.IllegalStateException: Failed to open OpenAL device
+238:[03:35:16] [Download-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+240:com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+309:[03:35:25] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS survival player starts without flight
+310:[03:35:25] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS Toggle Flight sits in its own Survival Fly key category
+312:[03:35:26] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS Ctrl+Alt+F turns flight on (server)
+315:[03:35:26] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS Ctrl+Alt+F turns flight on (client)
+316:[03:35:26] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS Ctrl+Alt+F does not swap hands
+317:[03:35:26] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS default: on the ground the wheel changes the hotbar slot
+318:[03:35:26] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS default: on the ground the wheel leaves flight speed alone
+319:[03:35:28] [Test thread/INFO]: [STDOUT]: [survivalfly-test] STATE after climbing: client flying=true mayfly=true onGround=false y=-52.256864040217806 server flying=true
+320:[03:35:28] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS player is flying
+321:[03:35:29] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS Spectator step: 4 notches up = 0.05 + 4 x 0.005 = 0.07, got 0.07
+322:[03:35:29] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS server speed matches
+323:[03:35:29] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS client speed matches
+324:[03:35:29] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS scrolling while flying leaves the hotbar alone
+325:[03:35:31] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS Spectator maximum: stops at 0.2 (100%)
+326:[03:35:34] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS scroll down: stops at 0
+327:[03:35:34] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS 0 means no movement
+328:[03:35:36] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS at 0 holding W does not move the player, moved 0.0
+329:[03:35:36] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS at 0 the player stays in the air
+330:[03:35:36] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS 10 notches back up = default 0.05 (25%)
+332:[03:35:37] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS Ctrl+Alt+F again turns flight off and the player drops
+333:[03:35:39] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS player fell back to the ground
+334:[03:35:39] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS plain F still swaps hands
+335:[03:35:39] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS plain F (shared with swap hands) does not toggle flight
+337:[03:35:39] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS flight back on
+338:[03:35:40] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS setting on: wheel changes speed on the ground
+339:[03:35:40] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS setting on: hotbar unchanged
+341:[03:35:40] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS flight off
+342:[03:35:40] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS found a free key: 16
+344:[03:35:41] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS rebound to a free key: that key alone turns flight on
+346:[03:35:41] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS the same key alone turns flight off
+347:[03:35:41] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS G is shared with another bind
+349:[03:35:41] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS right Ctrl + right Alt + F turns flight on
+351:[03:35:42] [Test thread/INFO]: [STDOUT]: [survivalfly-test] PASS and off again
