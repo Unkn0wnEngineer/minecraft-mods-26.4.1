@@ -141,17 +141,26 @@ public class SurvivalFlyClientGameTest implements FabricClientGameTest {
 			comboF(context);
 			check(!server(sp).mayfly, "flight off");
 
-			// rebind: any key, alone
-			context.runOnClient(c -> {
-				SurvivalFlyClient.TOGGLE.setKey(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_G));
-				net.minecraft.client.KeyMapping.resetMapping();
+			// rebind: any free key works alone (G is taken by another bind in 26.4, so pick one nothing else uses)
+			int free = context.computeOnClient(c -> {
+				for (int k : new int[] {InputConstants.KEY_V, InputConstants.KEY_B, InputConstants.KEY_N, InputConstants.KEY_M,
+						InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_U, InputConstants.KEY_Y, InputConstants.KEY_H}) {
+					SurvivalFlyClient.TOGGLE.setKey(InputConstants.Type.KEYBOARD.getOrCreate(k));
+					net.minecraft.client.KeyMapping.resetMapping();
+					if (!SurvivalFlyClient.keyShared(c)) return k;
+				}
+				return -1;
 			});
-			context.getInput().pressKey(InputConstants.KEY_G);
+			check(free != -1, "found a free key: " + free);
+			context.getInput().pressKey(free);
 			context.waitTicks(5);
-			check(server(sp).mayfly, "rebound to G (not shared): G alone turns flight on");
-			context.getInput().pressKey(InputConstants.KEY_G);
+			check(server(sp).mayfly, "rebound to a free key: that key alone turns flight on");
+			context.getInput().pressKey(free);
 			context.waitTicks(5);
-			check(!server(sp).mayfly, "G alone turns flight off");
+			check(!server(sp).mayfly, "the same key alone turns flight off");
+			// a rebound key that another bind also uses needs Ctrl + Alt, like F
+			context.runOnClient(c -> { SurvivalFlyClient.TOGGLE.setKey(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_G)); net.minecraft.client.KeyMapping.resetMapping(); });
+			check(context.computeOnClient(SurvivalFlyClient::keyShared), "G is shared with another bind");
 
 			// Control + Option on a Mac arrives as the physical Control and Alt keys: use the right-hand ones here
 			context.runOnClient(c -> { SurvivalFlyClient.TOGGLE.setKey(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_F)); net.minecraft.client.KeyMapping.resetMapping(); });
